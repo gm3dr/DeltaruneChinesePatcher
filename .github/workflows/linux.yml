@@ -127,7 +127,12 @@ jobs:
         new = ('String error_msg = String(U"' + cpp_u32(msg + 'Error: Couldn\'t load project data at path "') + '")')
         if old not in text:
             raise RuntimeError(f"Target string not found in {main_cpp}")
-        main_cpp.write_text(text.replace(old, new, 1), encoding="utf-8")
+        text = text.replace(old, new, 1)
+        old_dotnet = 'RTR("Unable to find the .NET assemblies directory.'
+        new_dotnet = 'RTR("' + cpp_u32(msg) + 'Unable to find the .NET assemblies directory.'
+        if old_dotnet not in text:
+          raise RuntimeError(f"Target .NET assemblies message not found in {main_cpp}")
+        main_cpp.write_text(text.replace(old_dotnet, new_dotnet, 1), encoding="utf-8")
         PY
 
     - name: Patch Godot 4.4 Error Message
@@ -163,7 +168,12 @@ jobs:
         new = ('String error_msg = String(U"' + cpp_u32(msg + 'Error: Couldn\'t load project data at path "') + '")')
         if old not in text:
             raise RuntimeError(f"Target string not found in {main_cpp}")
-        main_cpp.write_text(text.replace(old, new, 1), encoding="utf-8")
+        text = text.replace(old, new, 1)
+        old_dotnet = 'RTR("Unable to find the .NET assemblies directory.'
+        new_dotnet = 'RTR("' + cpp_u32(msg) + 'Unable to find the .NET assemblies directory.'
+        if old_dotnet not in text:
+          raise RuntimeError(f"Target .NET assemblies message not found in {main_cpp}")
+        main_cpp.write_text(text.replace(old_dotnet, new_dotnet, 1), encoding="utf-8")
         PY
 
     - name: Build Godot
