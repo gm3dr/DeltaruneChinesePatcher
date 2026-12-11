@@ -24,12 +24,12 @@ jobs:
         mkdir ${{ env.DOTNET_DOWNLOAD_PATH }}
         sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
 
-    - name: Setup .NET 8
+    - name: Setup .NET 10
       working-directory: ${{ env.DOTNET_DOWNLOAD_PATH }}
       run: |
         wget https://dot.net/v1/dotnet-install.sh
         chmod +x dotnet-install.sh
-        ./dotnet-install.sh
+        ./dotnet-install.sh -Channel 10.0
         echo "~/.dotnet" >> $GITHUB_PATH
         echo "DOTNET_ROOT=\"~/.dotnet\"" >> $GITHUB_ENV
 
@@ -41,9 +41,9 @@ jobs:
           ${{ env.GODOT_SOURCE_PATH }}/bin
           ${{ env.GODOT_SOURCE_PATH }}/modules/mono/glue
           ${{ env.LOCAL_NUGET_PATH }}
-        key: godot-build-${{ runner.os }}-4.7-${{ steps.godot_commit.outputs.hash }}
+        key: godot-build-${{ runner.os }}-4.8-${{ steps.godot_commit.outputs.hash }}
         restore-keys: |
-          godot-build-${{ runner.os }}-4.7-
+          godot-build-${{ runner.os }}-4.8-
 
     - name: Clone Godot Engine
       if: steps.godot-cache.outputs.cache-hit != 'true'
@@ -51,7 +51,7 @@ jobs:
       with:
         repository: godotengine/godot
         path: ${{ env.GODOT_SOURCE_PATH }}
-        ref: '4.7'
+        ref: '4.8'
           
     - name: Install Godot Build Dependencies
       if: steps.godot-cache.outputs.cache-hit != 'true'
@@ -152,7 +152,7 @@ jobs:
       
     - name: Install Custom Export Template
       run: |
-        TEMPLATE_DIR="/Users/runner/Library/Application Support/Godot/export_templates/4.7.3.rc.mono"
+        TEMPLATE_DIR="/Users/runner/Library/Application Support/Godot/export_templates/4.8.1.rc.mono"
         mkdir -p "$TEMPLATE_DIR"
         cp ${{ env.GODOT_SOURCE_PATH }}/bin/godot_macos_mono.zip "${TEMPLATE_DIR}/macos.zip"
 

@@ -26,6 +26,13 @@ jobs:
       with:
         dotnet-version: |
           8.0.x
+
+    - name: Setup .NET 10
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: |
+          10.0.x
+
     - name: Download UPX
       run: |
         mkdir ${{ github.workspace }}\upx
@@ -40,9 +47,9 @@ jobs:
           ${{ env.GODOT_SOURCE_PATH }}\bin
           ${{ env.GODOT_SOURCE_PATH }}\modules\mono\glue
           ${{ env.LOCAL_NUGET_PATH }}
-        key: godot-build-${{ runner.os }}-4.7-${{ steps.godot_commit.outputs.hash }}
+        key: godot-build-${{ runner.os }}-4.8-${{ steps.godot_commit.outputs.hash }}
         restore-keys: |
-          godot-build-${{ runner.os }}-4.7-
+          godot-build-${{ runner.os }}-4.8-
     - name: Cache Godot 4.4 Build Artifacts
       id: godot-cache-44
       uses: actions/cache@v5
@@ -68,7 +75,7 @@ jobs:
       with:
         repository: godotengine/godot
         path: ${{ env.GODOT_SOURCE_PATH }}
-        ref: '4.7'
+        ref: '4.8'
 
     - name: Clone Godot Engine 4.4
       if: steps.godot-cache-44.outputs.cache-hit != 'true'

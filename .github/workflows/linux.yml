@@ -26,6 +26,12 @@ jobs:
         dotnet-version: |
           8.0.x
 
+    - name: Setup .NET 10
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: |
+          10.0.x
+
     - name: Download UPX
       run: |
         mkdir -p ${{ github.workspace }}/upx
@@ -41,9 +47,9 @@ jobs:
           ${{ env.GODOT_SOURCE_PATH }}/bin
           ${{ env.GODOT_SOURCE_PATH }}/modules/mono/glue
           ${{ env.LOCAL_NUGET_PATH }}
-        key: godot-build-${{ runner.os }}-4.7-${{ steps.godot_commit.outputs.hash }}
+        key: godot-build-${{ runner.os }}-4.8-${{ steps.godot_commit.outputs.hash }}
         restore-keys: |
-          godot-build-${{ runner.os }}-4.7-
+          godot-build-${{ runner.os }}-4.8-
       
     - name: Cache Godot 4.4 Build Artifacts
       id: godot-cache-44
@@ -84,7 +90,7 @@ jobs:
       with:
         repository: godotengine/godot
         path: ${{ env.GODOT_SOURCE_PATH }}
-        ref: '4.7'
+        ref: '4.8'
 
     - name: Clone Godot Engine 4.4
       if: steps.godot-cache-44.outputs.cache-hit != 'true'
@@ -241,7 +247,7 @@ jobs:
       
     - name: Install Custom Export Template
       run: |
-        TEMPLATE_DIR="/home/runner/.local/share/godot/export_templates/4.7.3.rc.mono"
+        TEMPLATE_DIR="/home/runner/.local/share/godot/export_templates/4.8.1.rc.mono"
         mkdir -p "$TEMPLATE_DIR"
         cp ${{ env.GODOT_SOURCE_PATH }}/bin/godot.linuxbsd.template_release.x86_64.mono "${TEMPLATE_DIR}/linux_release.x86_64"
         TEMPLATE_DIR="/home/runner/.local/share/godot/export_templates/4.4.2.rc.mono"
@@ -256,9 +262,10 @@ jobs:
     - name: Change for 4.4
       run: |
         project="${{ env.SOURCE_PATH }}/project.godot"
-        sed -i 's|config/features=PackedStringArray("4\.7"|config/features=PackedStringArray("4.4"|g' "$project"
+        sed -i 's|config/features=PackedStringArray("4\.8"|config/features=PackedStringArray("4.4"|g' "$project"
         csproj="${{ env.SOURCE_PATH }}/DeltaruneChinesePatcher.csproj"
-        sed -i 's|Godot.NET.Sdk/4\.7\.3-rc|Godot.NET.Sdk/4.4.2-rc|g' "$csproj"
+        sed -i 's|Godot.NET.Sdk/4\.8\.1-rc|Godot.NET.Sdk/4.4.2-rc|g' "$csproj"
+        (Get-Content $csproj) -replace '<TargetFramework>net10\.0</TargetFramework>', '<TargetFramework>net8.0</TargetFramework>' | Set-Content $csproj
         maincs="${{ env.SOURCE_PATH }}/Main.cs"
         sed -i 's|TranslationServer\.FindTranslations(current, true)\[0\]|TranslationServer.GetTranslationObject(current)|g' "$maincs"
         sed -i '/^[[:space:]]*DisplayServer\.WindowSetTaskbarProgress/d' "$maincs"
