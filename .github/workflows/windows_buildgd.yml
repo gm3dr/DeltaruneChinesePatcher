@@ -38,7 +38,7 @@ jobs:
         mkdir ${{ github.workspace }}\upx
         curl -L -o ${{ github.workspace }}\upx\upx-5.2.0-win64.zip https://github.com/upx/upx/releases/download/v5.2.0/upx-5.2.0-win64.zip
         cd ${{ github.workspace }}\upx
-        unzip upx-5.2.0-win64.zip
+        & "C:\Program Files\7-Zip\7z.exe" x "${{ github.workspace }}\upx\upx-5.2.0-win64.zip" "-o${{ github.workspace }}\upx" -y
     - name: Cache Godot Build Artifacts
       id: godot-cache
       uses: actions/cache@v5
@@ -68,7 +68,7 @@ jobs:
         mkdir -p ${{ env.ANGLE_LIB_PATH }}
         curl -L -o ${{ github.workspace }}\angle-lib.zip https://github.com/godotengine/godot-angle-static/releases/latest/download/godot-angle-static-x86_64-msvc-release.zip
         cd ${{ env.ANGLE_LIB_PATH }}
-        unzip ${{ github.workspace }}\angle-lib.zip
+        & "C:\Program Files\7-Zip\7z.exe" x "${{ github.workspace }}\angle-lib.zip" "-o${{ env.ANGLE_LIB_PATH }}" -y
     - name: Clone Godot Engine
       if: steps.godot-cache.outputs.cache-hit != 'true'
       uses: actions/checkout@v7
