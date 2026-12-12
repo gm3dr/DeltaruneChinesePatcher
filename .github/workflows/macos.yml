@@ -57,6 +57,7 @@ jobs:
       if: steps.godot-cache.outputs.cache-hit != 'true'
       run: |
         brew install scons
+        brew install zstd
         chmod +x ${{ env.GODOT_SOURCE_PATH }}/misc/scripts/install_vulkan_sdk_macos.sh
         bash ${{ env.GODOT_SOURCE_PATH }}/misc/scripts/install_vulkan_sdk_macos.sh
 

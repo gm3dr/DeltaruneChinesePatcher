@@ -82,7 +82,8 @@ jobs:
           libxi-dev \
           libxrandr-dev \
           libwayland-dev \
-          xz-utils
+          xz-utils \
+          zstd
 
     - name: Clone Godot Engine
       if: steps.godot-cache.outputs.cache-hit != 'true'

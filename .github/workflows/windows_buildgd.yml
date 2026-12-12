@@ -65,6 +65,7 @@ jobs:
       if: steps.godot-cache.outputs.cache-hit != 'true' || steps.godot-cache-44.outputs.cache-hit != 'true'
       run: |
         pip install scons
+        pip install zstandard
         mkdir -p ${{ env.ANGLE_LIB_PATH }}
         curl -L -o ${{ github.workspace }}\angle-lib.zip https://github.com/godotengine/godot-angle-static/releases/latest/download/godot-angle-static-x86_64-msvc-release.zip
         cd ${{ env.ANGLE_LIB_PATH }}
