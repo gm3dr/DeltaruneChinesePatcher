@@ -270,7 +270,7 @@ jobs:
         sed -i 's|config/features=PackedStringArray("4\.8"|config/features=PackedStringArray("4.4"|g' "$project"
         csproj="${{ env.SOURCE_PATH }}/DeltaruneChinesePatcher.csproj"
         sed -i 's|Godot.NET.Sdk/4\.8\.1-rc|Godot.NET.Sdk/4.4.2-rc|g' "$csproj"
-        (Get-Content $csproj) -replace '<TargetFramework>net10\.0</TargetFramework>', '<TargetFramework>net8.0</TargetFramework>' | Set-Content $csproj
+        sed -i 's|<TargetFramework>net10\.0</TargetFramework>|<TargetFramework>net8.0</TargetFramework>|g' "$csproj"
         maincs="${{ env.SOURCE_PATH }}/Main.cs"
         sed -i 's|TranslationServer\.FindTranslations(current, true)\[0\]|TranslationServer.GetTranslationObject(current)|g' "$maincs"
         sed -i '/^[[:space:]]*DisplayServer\.WindowSetTaskbarProgress/d' "$maincs"
