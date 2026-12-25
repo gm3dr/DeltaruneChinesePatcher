@@ -315,7 +315,7 @@ public partial class Main : Control
 					patchdir = GetGameDirPath(file);
 					patchver = System.IO.Path.GetFileNameWithoutExtension(file).Split("_")[^1];
 					// 1225 check
-					if (patchver == "1225" && datedict["month"].AsString() == "12" && datedict["day"].AsString() == "25")
+					if (patchver.Contains("1225") && datedict["month"].AsString() == "12" && datedict["day"].AsString() == "25")
 					{
 						patchver = "■■■■";
 					}
@@ -354,7 +354,7 @@ public partial class Main : Control
 		//安装器版本号
 		nodeTextPatcherVersion.Text = "v" + ProjectSettings.GetSetting("application/config/version").AsString() + (is_self_extract ? "-SelfExtract" : "") + (is_outdated_ver ? "-Outdated" : "") + (OS.IsDebugBuild() ? "-DebugBuild" : "");
 		// 1225 check
-		if (patchver == "1225" || patchver == "■■■■" || (datedict["month"].AsString() == "12" && datedict["day"].AsString() == "25"))
+		if (patchver.Contains("1225") || patchver == "■■■■" || (datedict["month"].AsString() == "12" && datedict["day"].AsString() == "25"))
 		{
 			nodeTextPatcherVersion.TooltipText = nodeTextPatcherVersion.Text + "\n" + TranslationServer.Translate("locAdvancedTooltip");
 			nodeTextPatcherVersion.Text = "v1225";
@@ -435,7 +435,7 @@ public partial class Main : Control
 			}
 			var latestver = patchreleases["tag_name"].AsString();
 			// 1225 check
-			if (latestver == "1225" && datedict["month"].AsString() == "12" && datedict["day"].AsString() == "25")
+			if (latestver.Contains("1225") && datedict["month"].AsString() == "12" && datedict["day"].AsString() == "25")
 			{
 				latestver = "■■■■";
 			}
@@ -1843,7 +1843,7 @@ public partial class Main : Control
 				var vertxt = ver.GetAsText();
 				// 1225 check
 				var datedict = Time.GetDateDictFromSystem();
-				if (vertxt == "1225" && datedict["month"].AsString() == "12" && datedict["day"].AsString() == "25")
+				if (vertxt.Contains("1225") && datedict["month"].AsString() == "12" && datedict["day"].AsString() == "25")
 				{
 					vertxt = "■■■■";
 				}
