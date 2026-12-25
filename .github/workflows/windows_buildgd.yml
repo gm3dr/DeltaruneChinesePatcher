@@ -180,7 +180,7 @@ jobs:
       if: steps.godot-cache-44.outputs.cache-hit != 'true'
       working-directory: ${{ env.GODOT_44_SOURCE_PATH }}
       run: |
-        ${{ env.GODOT_44_EDITOR_PATH }} --headless --generate-mono-glue modules\mono\glue
+        ${{ env.GODOT_44_SOURCE_PATH }}\bin\godot.windows.editor.x86_64.mono.console.exe --headless --generate-mono-glue modules\mono\glue
         python .\modules\mono\build_scripts\build_assemblies.py --godot-output-dir=.\bin --push-nupkgs-local ${{ env.LOCAL_NUGET_PATH }}
     - name: Build Godot
       if: steps.godot-cache.outputs.cache-hit != 'true'
@@ -194,7 +194,7 @@ jobs:
       if: steps.godot-cache.outputs.cache-hit != 'true'
       working-directory: ${{ env.GODOT_SOURCE_PATH }}
       run: |
-        ${{ env.GODOT_EDITOR_PATH }} --headless --generate-mono-glue modules\mono\glue
+        ${{ env.GODOT_SOURCE_PATH }}\bin\godot.windows.editor.x86_64.mono.console.exe --headless --generate-mono-glue modules\mono\glue
         python .\modules\mono\build_scripts\build_assemblies.py --godot-output-dir=.\bin --push-nupkgs-local ${{ env.LOCAL_NUGET_PATH }}
     - name: Upload Latest
       uses: actions/upload-artifact@v7
