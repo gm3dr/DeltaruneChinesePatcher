@@ -1238,8 +1238,10 @@ public partial class Main : Control
 				}
 			}
 		}
-		while (patched_count < chapters.Length + patch_count_except_chapters && !patch_failed && (DateTime.Now - too_long_start).TotalSeconds < too_long_time)
+		bool check1 = true;
+		while (patched_count < chapters.Length + patch_count_except_chapters && !patch_failed && check1)
 		{
+			check1 = (DateTime.Now - too_long_start).TotalSeconds < too_long_time;
 			await Task.Delay(100);
 		}
 		if (patched_count >= chapters.Length + patch_count_except_chapters)
@@ -1260,7 +1262,7 @@ public partial class Main : Control
 			}
 			return;	
 		}
-		if ((!bypass_too_long) && ((DateTime.Now - too_long_start).TotalSeconds >= too_long_time))
+		if ((!bypass_too_long) && !check1)
 		{
 			await KillExternals();
 			CallDeferred("PatchResultHandler", false, "locPatchFailedTakingTooLong", (DateTime.Now - starttime).TotalSeconds, new Vector2I(480, 240));
