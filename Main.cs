@@ -91,7 +91,8 @@ public partial class Main : Control
 	static bool used_fallback = false; // ws3917 - 是否使用了備用安裝補丁
 	static bool patch_failed = false; // ws3917 - 补丁安装失败的信号
 	static bool patch_failed_invalid = false; // 不是 ws3917 - 失败且是 invalid 的信号；实在看不懂只能出此下策，屎山堆起来了
-	static readonly int too_long_time = 45;
+	static readonly int too_long_time = 15;
+	static DateTime too_long_start = DateTime.MinValue;
 	static readonly Godot.Collections.Dictionary<string, Godot.Collections.Array<string>> available_externals = new()
 	{
 		{"7z", ["7z", "7zip", "7-zip", "7zr", "7za", "7zz"]},
@@ -866,6 +867,7 @@ public partial class Main : Control
 	{
 		patch_failed = false;
 		starttime = DateTime.Now;
+		too_long_start = DateTime.Now;
 		patched_count = 0;
 		nodeWindowPatch.Hide();
 		nodeWindowLogContent.Text = "";
@@ -1236,7 +1238,7 @@ public partial class Main : Control
 				}
 			}
 		}
-		while (patched_count < chapters.Length + patch_count_except_chapters && !patch_failed && (DateTime.Now - starttime).TotalSeconds < too_long_time)
+		while (patched_count < chapters.Length + patch_count_except_chapters && !patch_failed && (DateTime.Now - too_long_start).TotalSeconds < too_long_time)
 		{
 			await Task.Delay(100);
 		}
@@ -1258,10 +1260,10 @@ public partial class Main : Control
 			}
 			return;	
 		}
-		if ((!bypass_too_long) && ((DateTime.Now - starttime).TotalSeconds >= too_long_time))
+		if ((!bypass_too_long) && ((DateTime.Now - too_long_start).TotalSeconds >= too_long_time))
 		{
 			await KillExternals();
-			CallDeferred("PatchResultHandler", false, "locPatchFailedTakingTooLong", too_long_time.ToString(), new Vector2I(480, 240));
+			CallDeferred("PatchResultHandler", false, "locPatchFailedTakingTooLong", (DateTime.Now - starttime).TotalSeconds, new Vector2I(480, 240));
 			return;
 		}
 	}
@@ -1881,6 +1883,7 @@ public partial class Main : Control
 	// 输出日志
 	internal static void PrintLog(string text, int type = 0)
 	{
+		too_long_start = DateTime.Now;
 		var prefix = $"[{Time.GetDatetimeStringFromSystem(false, true)}";
 		switch (type)
 		{
